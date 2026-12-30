@@ -1,0 +1,6 @@
+node_modules/
+dist/
+icon.iconset/
+icon.icns
+icon.png
+.DS_Store

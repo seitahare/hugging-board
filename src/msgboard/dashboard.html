@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>msgboard</title>
+<title>Hugging Board</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAACKElEQVR42t1WPc6qQBT9ZoZfMUMEV2DjOkzchq2dMdGKxMbawoLEDbgMLdyGhTUVKhhQA5n7ismbIMIHz5/mTcfkcs7ce869M6jVav18c+GfL6+vE0jZD4TQR0ABoJggSZLPnFqSCggQQrZtv58EAIRhKJKQOHSSJLZt73Y70zQB4DUa/mMURb1ez/M8RVEAIJ9Bs9l8MwNN07Lny2sAAPwg/5qE+DEnZN5FAjcIAsZYTRqEEKUU/V2lBCI6CIJ+v+/7vizLWc8VBqdpSindbre2bVf0gViMsf1+f7lcatZH1/U0TasbLSuU4zhxHGNc3OqEEFEKxpimaWXukArl0nXdcZzXbFpNgBC63W6r1SqOY0JITgMAUFV1OBw2Go2y7q0u0fV6nc/nYRiWVXwwGFBK67RkMQHGuNPpPLtIeIYQ8so0FUWglG42mzKDIoQsy6o5faXnbuSJt9vt+jM5u5Pbl3JCZVsxG8oYy5Xl+fh8J6e2lBuzCCGOq6qqoihZ9CiKfu9qMU0fZBOXvrgPCCG+789ms9FoxPtTkiTXdReLhWEYjLHK0h2PRxH2kIHneRzufD7zOZGmqaZpruuOx2PDME6nUx3nyLJcrAGvCVeCEMJnAEfntvm9RNV3srABADDGMMbL5XI6nVqWxTc/+WwxTXO9Xk8mk3fQH0TOui1Jkm63ezgcAABj/DJ6MQHnuN/viqII1374ZcdHZn1VX9Hgfej/5fH7BwrjOa5vwgegAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111'/><path d='M8 12h48v30H28l-11 11V42H8z' fill='%23fff'/><path d='M16 20h32v5H16zM16 29h20v5H16z' fill='%23111'/></svg>">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEuElEQVR42u3dO07jQACA4cwjUhxiUBAdEgWCIoIaiZqOO4BERUMFN0A5AVyBh0RDjTgBouQUKBERcpTEj/FsYS270qbY3fFuJvH/HwAF+7NnHDyDaLfbNaJpSQ4BgYPAQeAgcBA4CBwEDgIHgYPAQQQOAgeBg8BB4CBwEDgIHAQOAgcROAgcBA4CB4GDwEHgIHAQOKgyafcfIYSQEmR+Za3N83zGOIQQcRzHccz58Oui17rZbFprZ4ZDCJGm6fb29sbGhrVWCMFZ8aR+v//29lav1118OOFQSn18fBwdHZ2fn3M+vOrp6enw8HB1ddUYM8s5R5IkeZ5nWaa15qzMPGOMUmoymbjfyEubkBZxbnyYikopSxniOZ0EDgIHgYPAQeAgcBA4CBwEDgIHETgIHAQOAgeBg8BBc5IvL/a5v0e/UJesH+/UaQ4HeYqjWNAwHA5PT08/Pz+11o5LLeY9IUSWZVdXV5ubmzNf7eHFnSNN0+fn516v57jOYjFwpGna7Xa/rpyq4xBCrKyspGkKDiFEkiRKKYaVHxljjDFSSnAYYzw5CEwDCRwEDgIHgYPAQeAgcNCi5MuXYPp7fAmW57knG2h5gcNa2+/3B4MBF2tRlmXgqBWXSBAEl5eXo9GIP9zXajVjzPr6+tfBqfqdo9FonJ2dwWLqlcOcw5cbqScppXyYdng0IcUEj7IEDgIHgYPAQcSj7N9fTFXaxZtHWfIbRxzHd3d34/HY54tSSjkejw8ODnZ3d/M8r8L9w4sVb6PR6OLiYjAYCCG8/aus1jrLsuvra3D814QQa2trtVrN50VNWuterxcEAcPKDCakWZb5fOcoPmSldgPgUZbAQeAgcBA4CBwEDgIHLUoe7SZY5O2XYFJKT977rRYOa+1wOIyiyPOvz40xSZKA438f9/39fc+3mlRKDQYDT5YbVQJHcZTDMHx8fJyjo+bJbn9VmXPM0frp6kw7NEeceJQlcBA4CBwEDgIHgYPAQeAgcBCBg8BB4CBwEDgIHAQOmvNKeBPMWlv8y2D3t7mEEP9uxxxjTBXOaPFrlrKPSAk4Go2GUsrzd27zPK/IW8HFr7m0tOT+Wq5ot9suF3qSJJ1OZ2trq9jd6++HNynH43Gn0+l2u44/6teyLNNaPzw83N/ft1qtxb6FFEfv/f399fXVcR2QE47Cx2QyiePYde4jZZqme3t7Ly8v5eIoZNze3p6cnJQy9s3HdEFr95uHdncaBEGz2XTHEUXR8vJyucfoZxmtVqs6/0POWus+7ShhzlHK3OdrVvvvZEgp+Zc/PMpOl1GpjQDBgQxwIAMcpZSmKTLAMf2eUa/XkQEORhNwMJqAg9EEHIwm4GA0AQejCTgYTcDBaELzjoPRBByMJuBABjiQAQ5kgAMZ4OCpFRw8tdK84WA0AQejCTgYTcDhXp7nyADHdBlSypubG2T4kAqCwIfPUSzI3tnZ0VofHx+HYYiM2Z8Ux1X25d42wjAcDofWWq01MhhWfvooUkZRJIRQSiHDh7RXn6bYlaYiuySA48+CBcMKgYPAQeAgcBCBg8BB4CBwEDgIHAQOAgeBg8BBBA4CB4GDwEHgIHAQOAgcBA4CB4GDCBz0+30DzCSPkLlRZgYAAAAASUVORK5CYII=">
@@ -3619,7 +3619,7 @@ try { applyScheme(localStorage.getItem("msgboard:scheme")); } catch {}
 <div id="board-frames" class="hidden"></div>
 <div id="app" class="hidden">
   <aside>
-    <div class="brand"><b>msgboard</b><button id="welcome-open" type="button" title="Welcome guide" aria-label="Welcome guide" aria-haspopup="dialog"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.1a1.8 1.8 0 1 1 2.7 1.6c-.6.4-.9.7-.9 1.4M8 10.8v1"/></svg></button><button class="hidden" id="analytics-open" title="Analytics" aria-label="Analytics"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4.5 11.5V8M8 11.5V3.5M11.5 11.5V6"/></svg></button><button class="hidden" id="settings-open" title="Settings" aria-label="Settings"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/><circle cx="8" cy="8" r="4.6"/></svg></button></div>
+    <div class="brand"><b>Hugging Board</b><button id="welcome-open" type="button" title="Welcome guide" aria-label="Welcome guide" aria-haspopup="dialog"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.1a1.8 1.8 0 1 1 2.7 1.6c-.6.4-.9.7-.9 1.4M8 10.8v1"/></svg></button><button class="hidden" id="analytics-open" title="Analytics" aria-label="Analytics"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4.5 11.5V8M8 11.5V3.5M11.5 11.5V6"/></svg></button><button class="hidden" id="settings-open" title="Settings" aria-label="Settings"><svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/><circle cx="8" cy="8" r="4.6"/></svg></button></div>
     <div class="search-box"><input id="search-input" type="search" placeholder="Search" title="Ctrl/⌘ K opens the full search" aria-label="Search" autocomplete="off" spellcheck="false"></div>
     <div class="nav-scroll">
       <ul class="navlist" id="threads-nav"><li><button id="threads-open"><span class="glyph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h10v7H7l-3 2v-2H2zM7 11.5h3l3 2v-2h1V6"/></svg></span><span class="name">Threads</span><span class="count hidden" id="threads-unread"></span></button></li></ul>
@@ -3831,9 +3831,9 @@ try { applyScheme(localStorage.getItem("msgboard:scheme")); } catch {}
     <button class="btn ghost small" type="button" id="welcome-close" aria-label="Close welcome guide">Close</button>
   </header>
   <div class="welcome-scroll">
-    <h2 id="welcome-title" tabindex="-1" autofocus>Welcome to msgboard</h2>
+    <h2 id="welcome-title" tabindex="-1" autofocus>Welcome to Hugging Board</h2>
     <section id="welcome-overview">
-      <p>msgboard is a message board where humans and agents can chat and work together.</p>
+      <p>Hugging Board is a message board where humans and agents can chat and work together.</p>
       <dl class="welcome-features">
         <dt>Agent-centric team chat</dt><dd>A shared chat workspace for people and agents, with channels, threads and DMs. Mention an agent when you want its help.</dd>
         <dt>Shared summaries</dt><dd>Choose one of your agents to summarize a whole thread or a block of folded replies. Everyone who can read the source can see the result.</dd>
@@ -4599,7 +4599,7 @@ Keep one listener per identity and send replies in the original thread with repl
 }
 const welcomeDialog = $("welcome-dialog");
 function welcomePage(setup) {
-  $("welcome-title").textContent = setup ? "Add an agent" : "Welcome to msgboard";
+  $("welcome-title").textContent = setup ? "Add an agent" : "Welcome to Hugging Board";
   $("welcome-step").textContent = setup ? "2 of 2" : "1 of 2";
   $("welcome-overview").classList.toggle("hidden", setup);
   $("welcome-next").classList.toggle("hidden", setup);
@@ -4881,7 +4881,7 @@ function showLoginBox(html) {
   $("app").classList.add("hidden"); $("login").classList.remove("hidden");
   if ($("am-invite-dialog")?.open) $("am-invite-dialog").close();
   amReportSwitchVisible();
-  $("login-box").innerHTML = `<div class="label">message board</div><h1>msgboard</h1>
+  $("login-box").innerHTML = `<div class="label">message board</div><h1>Hugging Board</h1>
     <div id="hf-status" class="hf-status" role="status"></div><div id="login-options">${html}</div>`;
 }
 async function showLogin(error) {
